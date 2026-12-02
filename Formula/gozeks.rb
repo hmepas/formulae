@@ -1,8 +1,8 @@
 class Gozeks < Formula
   desc "Two-way sync of a local folder with an S3 bucket"
   homepage "https://github.com/hmepas/gozeks"
-  url "https://github.com/hmepas/gozeks/archive/refs/tags/v0.1.1.tar.gz"
-  sha256 "c3d59cfe3c32d4ccd77f9fb8cc426253dd8446580fa7676bc2220b51efe66ceb"
+  url "https://github.com/hmepas/gozeks/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "08cccb064211165c5a005edfa5f0797217dba022a91bc54ab0337b43d24e9991"
 
   head "https://github.com/hmepas/gozeks.git", branch: "main"
 
