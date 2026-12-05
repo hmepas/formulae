@@ -13,7 +13,11 @@ class Obi < Formula
     system "swift", "build", "--disable-sandbox", "-c", "release"
     # Location access (needed for the Wi-Fi name) is only granted to app bundles started by
     # their real path, so bin/obi is an exec script rather than a symlink.
-    system "scripts/bundle.sh", ".build/release/obi", prefix/"obi.app"
+    # Homebrew points HOME at a temp dir during the build, which hides the login keychain;
+    # bundle.sh needs it to find the "obi Code Signing" identity (TCC grants follow it).
+    with_env(HOME: Etc.getpwuid.dir) do
+      system "scripts/bundle.sh", ".build/release/obi", prefix/"obi.app"
+    end
     bin.write_exec_script prefix/"obi.app/Contents/MacOS/obi"
   end
 
