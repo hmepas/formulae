@@ -1,23 +1,19 @@
 class Obi < Formula
   desc "Tiling window manager and status bar for macOS, no SIP changes"
   homepage "https://github.com/hmepas/obi"
-  url "https://github.com/hmepas/obi/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "f8979ade58e64c94254e78fc9a70070642222021314c0a879d5af21f30b3977c"
+  # Prebuilt and signed by obi's scripts/package.sh with the static "obi Code Signing"
+  # certificate, so Accessibility/Location grants survive upgrades. Homebrew's build sandbox
+  # cannot read the login keychain, so a source build here could only sign ad hoc.
+  url "https://github.com/hmepas/obi/releases/download/v0.2.0/obi-0.2.0-arm64.zip"
+  sha256 "953f8975942ff7459d9b5ca99ad01599d4d6b98ec25ce8e0ca89ccf2a63f888a"
 
-  head "https://github.com/hmepas/obi.git", branch: "main"
-
-  depends_on xcode: ["15.0", :build]
+  depends_on arch: :arm64
   depends_on macos: :sonoma
 
   def install
-    system "swift", "build", "--disable-sandbox", "-c", "release"
+    prefix.install "obi.app"
     # Location access (needed for the Wi-Fi name) is only granted to app bundles started by
     # their real path, so bin/obi is an exec script rather than a symlink.
-    # Homebrew points HOME at a temp dir during the build, which hides the login keychain;
-    # bundle.sh needs it to find the "obi Code Signing" identity (TCC grants follow it).
-    with_env(HOME: Etc.getpwuid.dir) do
-      system "scripts/bundle.sh", ".build/release/obi", prefix/"obi.app"
-    end
     bin.write_exec_script prefix/"obi.app/Contents/MacOS/obi"
   end
 
