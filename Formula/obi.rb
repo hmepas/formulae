@@ -1,8 +1,8 @@
 class Obi < Formula
-  desc "Native macOS status bar for yabai"
+  desc "Tiling window manager and status bar for macOS, no SIP changes"
   homepage "https://github.com/hmepas/obi"
-  url "https://github.com/hmepas/obi/archive/refs/tags/v0.1.11.tar.gz"
-  sha256 "d5548ccb5f3de0b2f7eb48ef1b31d3fa912b9721dc607e162223f012300ecf3e"
+  url "https://github.com/hmepas/obi/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "f8979ade58e64c94254e78fc9a70070642222021314c0a879d5af21f30b3977c"
 
   head "https://github.com/hmepas/obi.git", branch: "main"
 
@@ -27,15 +27,19 @@ class Obi < Formula
 
   def caveats
     <<~EOS
-      obi draws in the strip the hidden system menu bar leaves free:
+      obi is a yabai-inspired tiling window manager and status bar in one process.
+      It needs no scripting addition, so SIP can stay enabled.
+
+      Before starting:
+        System Settings → Privacy & Security → Accessibility: allow obi.app
+        System Settings → Desktop & Dock → "Displays have separate Spaces": on
         System Settings → Control Center → Automatically hide and show the menu bar
-        ~/.yabairc: yabai -m config external_bar main:0:0
-      Point yabai signals at http://localhost:7776 (see the README), then:
+      Config: ~/.config/obi/config.toml (see examples/config.toml in the repo).
+        Reload with `obi reload`.
+      Invoked as `yabai` (a symlink to the binary), obi is a yabai-compatible CLI.
+      The wifi widget needs Location access to read the network name (macOS 27.2+).
+      Then:
         brew services start obi
-      Config: ~/.config/obi/config.toml (theme = "pills" | "band" | "segmented").
-      The wifi widget needs Location access to read the network name (macOS 27.2+):
-        allow the prompt on first start and after each upgrade, or enable obi in
-        System Settings → Privacy & Security → Location Services.
     EOS
   end
 
