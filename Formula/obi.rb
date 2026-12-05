@@ -4,8 +4,8 @@ class Obi < Formula
   # Prebuilt and signed by obi's scripts/package.sh with the static "obi Code Signing"
   # certificate, so Accessibility/Location grants survive upgrades. Homebrew's build sandbox
   # cannot read the login keychain, so a source build here could only sign ad hoc.
-  url "https://github.com/hmepas/obi/releases/download/v0.2.0/obi-0.2.0-arm64.zip"
-  sha256 "953f8975942ff7459d9b5ca99ad01599d4d6b98ec25ce8e0ca89ccf2a63f888a"
+  url "https://github.com/hmepas/obi/releases/download/v0.2.1/obi-0.2.1-arm64.zip"
+  sha256 "ad6371f63321ae2d035c5c8aeebdd39a02d42ca7efeedf4c8090c6c188e3994f"
 
   depends_on arch: :arm64
   depends_on macos: :sonoma
